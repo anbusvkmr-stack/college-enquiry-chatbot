@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>St. Joseph's College Assistant</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">SJC</div>
+      <div>
+        <h1 id="title">St. Joseph's College Assistant</h1>
+        <small id="subtitle">Cuddalore &middot; Autonomous</small>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="langBtn" class="pill" title="Language">தமிழ்</button>
+      <button id="mapBtn" class="pill">🗺️ <span id="mapBtnLabel">Campus Map</span></button>
+      <button id="loginBtn" class="pill primary">🔐 <span id="loginBtnLabel">Student Login</span></button>
+    </div>
+  </header>
+
+  <main class="layout" id="layout">
+    <section class="chat" aria-label="Chat">
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="chips" class="chips"></div>
+      <form id="form" class="composer" autocomplete="off">
+        <button type="button" id="micBtn" class="icon-btn" title="Speak">🎙️</button>
+        <input id="input" type="text" maxlength="300" placeholder="Ask about fees, timing, results..." aria-label="Message">
+        <button type="submit" class="send-btn" id="sendBtn" title="Send">➤</button>
+      </form>
+      <div id="toast" class="toast hidden" role="status"></div>
+    </section>
+
+    <aside id="mapPanel" class="map-panel hidden" aria-label="Campus map">
+      <div class="map-head">
+        <strong id="mapTitle">Campus Map</strong>
+        <button id="mapClose" class="icon-btn" title="Close">✕</button>
+      </div>
+      <div id="map"></div>
+      <div id="placeList" class="place-list"></div>
+      <small id="mapHint" class="map-hint"></small>
+    </aside>
+  </main>
+
+  <dialog id="loginDialog" class="dialog">
+    <div id="loginView">
+      <h2 id="loginTitle">Student Login</h2>
+      <form id="loginForm" autocomplete="off">
+        <label><span id="uidLabel">User ID (Roll No)</span>
+          <input id="uid" type="text" required maxlength="20" autocapitalize="characters"></label>
+        <label><span id="pwdLabel">Password</span>
+          <input id="pwd" type="password" required maxlength="64"></label>
+        <p id="loginError" class="error hidden"></p>
+        <div class="dialog-actions">
+          <button type="button" id="loginCancel" class="pill">Cancel</button>
+          <button type="submit" class="pill primary" id="loginSubmit">Login</button>
+        </div>
+      </form>
+    </div>
+    <div id="profileView" class="hidden">
+      <h2 id="profileTitle">My Details</h2>
+      <dl id="profileBody" class="profile"></dl>
+      <div class="dialog-actions">
+        <button type="button" id="profileClose" class="pill">Close</button>
+        <button type="button" id="logoutBtn" class="pill primary">Logout</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
